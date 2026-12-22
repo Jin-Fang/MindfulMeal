@@ -34,7 +34,7 @@ pnpm run build
 
 ### Vercel 测试站
 
-在 Vercel 新建独立的 `mindfulmeal` 项目，连接 `OpenCraft-AI-Lab/MindfulMeal`，生产分支设为 `main`。在 Preview 和 Production 环境设置 `ENABLE_EXPERIMENTAL_COREPACK=1`，让 Vercel 使用项目固定的 pnpm。部署会按 [vercel.json](./vercel.json) 执行 lint、单元测试、类型检查及生产构建。GitHub Actions 另跑 Chrome 浏览器测试及 OpenSpec 校验。
+在 Vercel 新建独立的 `mindfulmeal` 项目，连接 `Jin-Fang/MindfulMeal`，生产分支设为 `main`。在 Preview 和 Production 环境设置 `ENABLE_EXPERIMENTAL_COREPACK=1`，让 Vercel 使用项目固定的 pnpm。部署会按 [vercel.json](./vercel.json) 执行 lint、单元测试、类型检查及生产构建。GitHub Actions 另跑 Chrome 浏览器测试及 OpenSpec 校验。
 
 在 Vercel 项目的 Domains 中添加 `mindfulmeal.opencraft-ai.com`。使用 Cloudflare DNS 按 Vercel 给出的值为 `mindfulmeal` 建立 DNS only 的 CNAME。HTTPS 证书签发后，可打开该域名在 iPhone Safari 进行 Phase 0 测试。
 
