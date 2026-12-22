@@ -1,0 +1,4 @@
+Google MediaPipe Tasks Vision, Face Landmarker and Hand Landmarker
+Copyright Google LLC. Licensed under the Apache License, Version 2.0.
+See LICENSE-APACHE-2.0.txt for the license and manifest.json for the
+upstream asset locations, versions and checksums.

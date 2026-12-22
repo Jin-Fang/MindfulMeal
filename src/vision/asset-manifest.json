@@ -1,0 +1,45 @@
+{
+  "runtime": {
+    "package": "@mediapipe/tasks-vision",
+    "version": "0.10.32",
+    "license": "Apache-2.0",
+    "source": "https://www.npmjs.com/package/@mediapipe/tasks-vision/v/0.10.32",
+    "directory": "tasks-0.10.32",
+    "files": [
+      { "name": "vision_wasm_internal.js", "size": 204816, "sha256": "6f6b86509cf9e163ea1cfec7edc8cf53732699c04781e4c21c557c1ba402310e" },
+      { "name": "vision_wasm_internal.wasm", "size": 11453626, "sha256": "cb3ec20026a9aecc2a81a93c25630ceb5389297ddb7a5f0bd61dd09cde606b9b" },
+      { "name": "vision_wasm_nosimd_internal.js", "size": 204669, "sha256": "9f8fc960e363f0fb2f42f7937b97ae9cf9a5630490f71031fa90caa9bb121938" },
+      { "name": "vision_wasm_nosimd_internal.wasm", "size": 10647962, "sha256": "924274fcd5ac8985f6570a8573e7971b7bd2d580ba1b8f3beb0ba8f95db6347c" }
+    ]
+  },
+  "models": {
+    "face": {
+      "path": "models/face-landmarker-float16-v1.task",
+      "license": "Apache-2.0",
+      "source": "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task",
+      "size": 3758596,
+      "sha256": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff"
+    },
+    "hand": {
+      "path": "models/hand-landmarker-float16-v1.task",
+      "license": "Apache-2.0",
+      "source": "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task",
+      "size": 7819105,
+      "sha256": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1"
+    }
+  },
+  "reminder": {
+    "version": "reminder-rule-v1",
+    "shortIntervalMs": 10000,
+    "warmupMs": 60000,
+    "rewarmMs": 10000,
+    "windowMs": 60000,
+    "windowEvents": 5,
+    "minimumShortIntervals": 3,
+    "minimumCoverage": 0.9,
+    "standardCooldownMs": 120000,
+    "lessFrequentCooldownMs": 240000,
+    "maxPerMeal": 6,
+    "maxPlaybackDelayMs": 1000
+  }
+}
