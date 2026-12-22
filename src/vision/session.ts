@@ -329,6 +329,18 @@ export class VisionSession {
     }
   }
 
+  collectionPoint(resetBehavior = false) {
+    const segment = this.segment
+    const at = performance.now()
+    if (!segment || !segment.actual || this.status !== 'running' || at - this.lastFrame > maxObservationGapMs) return null
+    if (resetBehavior) this.behavior = new BehaviorDiagnostics(this.settings.fewerReminders)
+    return {
+      at, epoch: segment.epoch, actual: segment.actual,
+      faceFrames: segment.metrics.faceFrames, handFrames: segment.metrics.handFrames,
+      errors: segment.metrics.errors,
+    }
+  }
+
   report(includeBehaviorDetails = false) {
     return {
       format: 'mindfulmeal-vision-diagnostics-v1',

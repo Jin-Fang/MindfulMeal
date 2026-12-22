@@ -13,7 +13,8 @@ const maxTimingSamples = 2048
 
 export function makeMetrics() {
   return {
-    faceFrames: 0, handFrames: 0, sourceFrames: 0, skippedFrames: 0, missedFrames: null as number | null,
+    faceFrames: 0, handFrames: 0, faceHits: 0, handHits: 0,
+    sourceFrames: 0, skippedFrames: 0, missedFrames: null as number | null,
     staleFrames: 0, errors: 0, consecutiveErrors: 0, maxConsecutiveErrors: 0,
     samplingFactor: 1, faces: null as number | null, hands: null as number | null,
     faceMs: [] as number[], handMs: [] as number[],
@@ -87,6 +88,7 @@ export function runFrameLoop({
         frames.face = { at: sourceAt, data }
         metrics.faceFrames++
         metrics.faces = data.faceLandmarks.length
+        if (metrics.faces === 1) metrics.faceHits++
       }
       if (sampleHand) {
         previousHand = sourceAt
@@ -96,6 +98,7 @@ export function runFrameLoop({
         frames.hands = { at: sourceAt, data }
         metrics.handFrames++
         metrics.hands = data.landmarks.length
+        if (metrics.hands > 0) metrics.handHits++
       }
       metrics.consecutiveErrors = 0
     } catch (error) {

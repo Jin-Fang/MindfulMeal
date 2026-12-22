@@ -4,6 +4,7 @@ import type { Delegate } from './vision/landmarkers'
 import { initialSnapshot, VisionSession } from './vision/session'
 import { probeAudio } from './vision/audio-probe'
 import type { AudioProbe } from './vision/audio-probe'
+import { GuidedTest } from './testing/GuidedTest'
 
 function display(value: number | null | undefined, digits = 0) {
   return value == null ? '—' : value.toFixed(digits)
@@ -13,6 +14,11 @@ const primary = 'rounded-lg bg-emerald-800 px-4 py-2.5 font-medium text-white ho
 const secondary = 'rounded-lg border border-stone-300 px-4 py-2.5 font-medium hover:bg-stone-100 disabled:opacity-50'
 
 export function App() {
+  const [guided, setGuided] = useState(false)
+  return guided ? <GuidedTest close={() => setGuided(false)} /> : <Diagnostics openTests={() => setGuided(true)} />
+}
+
+function Diagnostics({ openTests }: { openTests: () => void }) {
   const video = useRef<HTMLVideoElement>(null)
   const overlay = useRef<HTMLCanvasElement>(null)
   const session = useRef<VisionSession | null>(null)
@@ -73,9 +79,12 @@ export function App() {
   return (
     <main className="grid min-h-dvh place-items-center bg-stone-50 px-4 py-8 text-stone-900 sm:py-14">
       <div className="w-full max-w-5xl">
-        <header className="mb-6">
-          <h1 className="text-3xl font-semibold tracking-tight text-emerald-950">MindfulMeal</h1>
-          <p className="mt-1 text-stone-600">餐中视觉诊断</p>
+        <header className="mb-6 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h1 className="text-3xl font-semibold tracking-tight text-emerald-950">MindfulMeal</h1>
+            <p className="mt-1 text-stone-600">餐中视觉诊断</p>
+          </div>
+          <button className={primary} onClick={openTests}>功能测试</button>
         </header>
         <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_22rem]">
           <section aria-label="相机" className="overflow-hidden rounded-xl border border-stone-200 bg-white">
