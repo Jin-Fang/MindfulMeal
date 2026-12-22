@@ -4,7 +4,7 @@ import reactHooks from 'eslint-plugin-react-hooks'
 import tseslint from 'typescript-eslint'
 
 export default defineConfig(
-  globalIgnores(['dist/', 'public/vision/tasks-*/', '.pnpm-store/', 'playwright-report/', 'test-results/', 'coverage/']),
+  globalIgnores(['dist/', '.vercel/', 'public/vision/tasks-*/', '.pnpm-store/', 'playwright-report/', 'test-results/', 'coverage/']),
   js.configs.recommended,
   {
     files: ['**/*.{ts,tsx}'],
